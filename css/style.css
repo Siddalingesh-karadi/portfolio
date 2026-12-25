@@ -1430,6 +1430,11 @@ main {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--subtle);
+}
+
 .field textarea {
   resize: vertical;
   min-height: 120px;
@@ -1444,26 +1449,45 @@ main {
 
 .field [aria-invalid="true"] {
   border-color: var(--danger);
-  background: var(--danger-bg);
+}
+
+.field [aria-invalid="true"]:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-bg);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.81rem;
+  color: var(--danger);
+  line-height: 1.4;
 }
 
 #status {
-  min-height: 20px;
-  margin: 12px 0 4px;
+  margin: 14px 0 6px;
   font-size: 0.88rem;
-  font-weight: 500;
+  line-height: 1.5;
 }
 
-#status[data-state="error"] {
-  color: var(--danger);
+#status:empty {
+  display: none;
 }
 
 #status[data-state="ok"] {
-  color: var(--success);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--fg-secondary);
+}
+
+#status a {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .form-note {
-  margin: 0;
+  margin: 10px 0 0;
   font-size: 0.82rem;
   color: var(--subtle);
 }

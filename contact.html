@@ -88,21 +88,24 @@
           <form id="contact" novalidate>
             <div class="field">
               <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="err-name" required>
+              <p class="field-error" id="err-name" role="alert" hidden></p>
             </div>
 
             <div class="field">
               <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err-email" required>
+              <p class="field-error" id="err-email" role="alert" hidden></p>
             </div>
 
             <div class="field">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="5" required></textarea>
+              <textarea id="contact-message" name="message" rows="5" placeholder="Write your message..." aria-describedby="err-message" required></textarea>
+              <p class="field-error" id="err-message" role="alert" hidden></p>
             </div>
 
             <button class="btn btn-primary" type="submit">Open email draft</button>
-            <p id="status" role="status" aria-live="polite"></p>
+            <div id="status" role="status" aria-live="polite"></div>
             <p class="form-note">Nothing is sent until you press send in your email app.</p>
           </form>
         </div>
