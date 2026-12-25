@@ -41,7 +41,7 @@
     });
   }
 
-  // 2. Animated active indicator inside the floating nav bar
+  // 2. Animated active underline inside the navigation bar
   if (nav) {
     var indicator = document.createElement('span');
     indicator.className = 'nav-indicator';
@@ -50,68 +50,117 @@
 
     var navLinks = nav.querySelectorAll('a');
     var activeLink = nav.querySelector('a[aria-current="page"]');
+    var indicatorReady = false;
 
-    function moveIndicator(target) {
+    function moveIndicator(target, animate) {
       if (!target || window.innerWidth <= 768) {
         indicator.style.opacity = '0';
         return;
       }
       var navRect = nav.getBoundingClientRect();
       var linkRect = target.getBoundingClientRect();
+      if (!animate) {
+        indicator.classList.remove('is-animated');
+      } else {
+        indicator.classList.add('is-animated');
+      }
       indicator.style.width = linkRect.width + 'px';
-      indicator.style.transform = 'translateX(' + (linkRect.left - navRect.left) + 'px)';
+      indicator.style.transform = 'translate3d(' + (linkRect.left - navRect.left) + 'px, 0, 0)';
       indicator.style.opacity = '1';
       nav.classList.add('has-indicator');
     }
 
     if (activeLink) {
       window.requestAnimationFrame(function () {
-        moveIndicator(activeLink);
+        moveIndicator(activeLink, false);
+        window.requestAnimationFrame(function () {
+          indicatorReady = true;
+          indicator.classList.add('is-animated');
+        });
       });
+
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () {
-          moveIndicator(activeLink);
+          moveIndicator(activeLink, false);
+          indicatorReady = true;
         });
       }
     }
 
     navLinks.forEach(function (link) {
       link.addEventListener('mouseenter', function () {
-        moveIndicator(link);
+        moveIndicator(link, indicatorReady);
       });
       link.addEventListener('focus', function () {
-        moveIndicator(link);
+        moveIndicator(link, indicatorReady);
       });
     });
 
     nav.addEventListener('mouseleave', function () {
-      moveIndicator(activeLink);
+      moveIndicator(activeLink, indicatorReady);
     });
 
     nav.addEventListener('focusout', function (e) {
       if (!nav.contains(e.relatedTarget)) {
-        moveIndicator(activeLink);
+        moveIndicator(activeLink, indicatorReady);
       }
     });
 
     window.addEventListener('resize', function () {
-      moveIndicator(activeLink);
+      moveIndicator(activeLink, false);
     });
   }
 
-  // 3. Hero cursor-following glow (desktop / fine pointers only)
+  // 3. Smooth architectural grid-line highlight following cursor in hero
   var heroWrap = document.querySelector('.hero-wrap');
   if (heroWrap && !prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    var targetX = 0;
+    var targetY = 0;
+    var currentX = 0;
+    var currentY = 0;
+    var rafId = null;
+    var initialized = false;
+
+    function animateGrid() {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+      heroWrap.style.setProperty('--mx', currentX.toFixed(1) + 'px');
+      heroWrap.style.setProperty('--my', currentY.toFixed(1) + 'px');
+
+      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+        rafId = window.requestAnimationFrame(animateGrid);
+      } else {
+        rafId = null;
+      }
+    }
+
+    heroWrap.addEventListener('pointerenter', function (e) {
+      var rect = heroWrap.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+      if (!initialized) {
+        currentX = targetX;
+        currentY = targetY;
+        initialized = true;
+      }
+      heroWrap.style.setProperty('--grid-opacity', '1');
+      if (!rafId) rafId = window.requestAnimationFrame(animateGrid);
+    });
+
     heroWrap.addEventListener('pointermove', function (e) {
       var rect = heroWrap.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      heroWrap.style.setProperty('--mx', x + 'px');
-      heroWrap.style.setProperty('--my', y + 'px');
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+      heroWrap.style.setProperty('--grid-opacity', '1');
+      if (!rafId) rafId = window.requestAnimationFrame(animateGrid);
+    });
+
+    heroWrap.addEventListener('pointerleave', function () {
+      heroWrap.style.setProperty('--grid-opacity', '0');
     });
   }
 
-  // 4. Interactive code-editor typing animation (safe fallback: static text stays readable)
+  // 4. Interactive code block typing animation (exact 8-space alignment on line 6)
   var editorOutput = document.getElementById('editor-code');
   var replayBtn = document.getElementById('replay-code');
   var editorCaret = document.getElementById('editor-caret');
@@ -150,7 +199,7 @@
     { c: 'tok-str', t: "'React'" },
     { c: 'tok-punc', t: ', ' },
     { c: 'tok-str', t: "'Node.js'" },
-    { c: 'tok-punc', t: ',\n         ' },
+    { c: 'tok-punc', t: ',\n        ' },
     { c: 'tok-str', t: "'Express.js'" },
     { c: 'tok-punc', t: ', ' },
     { c: 'tok-str', t: "'Tailwind CSS'" },
@@ -235,7 +284,6 @@
         }
       }
 
-      // Type in small chunks for crisp, fast pacing.
       var chunk = tok.t.slice(charIdx, charIdx + 3);
       if (currentNode.nodeType === 3) {
         currentNode.nodeValue += chunk;
@@ -249,7 +297,7 @@
         charIdx = 0;
       }
 
-      editorTimer = setTimeout(step, 24);
+      editorTimer = setTimeout(step, 20);
     }
 
     step();
@@ -275,7 +323,6 @@
     jQuery(function ($) {
       $('#year').text(new Date().getFullYear());
 
-      // Back-to-top toggle
       function syncTopBtn() {
         $('#top').toggleClass('visible', window.scrollY > 300);
       }
@@ -286,7 +333,6 @@
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       });
 
-      // Staggered scroll reveals (only hides elements strictly below the viewport)
       if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         var $reveals = $('.reveal');
         var viewportBottom = window.innerHeight || document.documentElement.clientHeight;
@@ -306,20 +352,18 @@
         $reveals.each(function () {
           var rect = this.getBoundingClientRect();
           if (rect.top > viewportBottom - 20) {
-            this.style.setProperty('--reveal-delay', Math.min((staggerIndex % 4) * 70, 210) + 'ms');
+            this.style.setProperty('--reveal-delay', Math.min((staggerIndex % 4) * 60, 180) + 'ms');
             $(this).addClass('is-pending');
             observer.observe(this);
             staggerIndex += 1;
           }
         });
 
-        // Safety fallback so content can never stay stuck invisible
         setTimeout(function () {
           $('.reveal.is-pending').removeClass('is-pending');
-        }, 2200);
+        }, 2000);
       }
 
-      // Contact form validation and mailto draft
       var $contactForm = $('#contact');
       var $status = $('#status');
       var emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

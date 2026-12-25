@@ -55,7 +55,7 @@
     <!-- Hero -->
     <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-active" aria-hidden="true"></div>
 
       <div class="container hero">
         <div>
@@ -68,8 +68,10 @@
           <div class="actions">
             <a class="btn btn-primary" href="projects.html">View Projects</a>
             <a class="btn" href="resume.html">Resume</a>
-            <a class="btn" href="assets/documents/Siddalingesh_Karadi_Resume.pdf" download>Download PDF</a>
-            <a class="btn" href="contact.html">Contact</a>
+          </div>
+          <div class="hero-sublinks">
+            <a class="text-link" href="assets/documents/Siddalingesh_Karadi_Resume.pdf" download>Download PDF</a>
+            <a class="text-link" href="contact.html">Contact</a>
           </div>
 
           <div class="hero-facts">
@@ -85,16 +87,28 @@
             <button id="replay-code" class="code-replay" type="button">Replay</button>
           </div>
           <div class="code-body">
-            <pre><code id="editor-code"><span class="tok-kw">const </span>profile <span class="tok-punc">= {</span>
+            <div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</div>
+            <div class="code-scroll">
+              <pre><code id="editor-code"><span class="tok-kw">const </span>profile <span class="tok-punc">= {</span>
 <span class="tok-prop">  name</span><span class="tok-punc">: </span><span class="tok-str">'Siddalingesh Karadi'</span><span class="tok-punc">,</span>
 <span class="tok-prop">  education</span><span class="tok-punc">: </span><span class="tok-str">'B.E. CSE, 2024–2028'</span><span class="tok-punc">,</span>
 <span class="tok-prop">  languages</span><span class="tok-punc">: [</span><span class="tok-str">'Java'</span><span class="tok-punc">, </span><span class="tok-str">'C'</span><span class="tok-punc">, </span><span class="tok-str">'Python'</span><span class="tok-punc">, </span><span class="tok-str">'JS'</span><span class="tok-punc">, </span><span class="tok-str">'SQL'</span><span class="tok-punc">],</span>
 <span class="tok-prop">  web</span><span class="tok-punc">: [</span><span class="tok-str">'HTML'</span><span class="tok-punc">, </span><span class="tok-str">'CSS'</span><span class="tok-punc">, </span><span class="tok-str">'React'</span><span class="tok-punc">, </span><span class="tok-str">'Node.js'</span><span class="tok-punc">,
-         </span><span class="tok-str">'Express.js'</span><span class="tok-punc">, </span><span class="tok-str">'Tailwind CSS'</span><span class="tok-punc">],</span>
+        </span><span class="tok-str">'Express.js'</span><span class="tok-punc">, </span><span class="tok-str">'Tailwind CSS'</span><span class="tok-punc">],</span>
 <span class="tok-prop">  databases</span><span class="tok-punc">: [</span><span class="tok-str">'MongoDB'</span><span class="tok-punc">, </span><span class="tok-str">'MySQL'</span><span class="tok-punc">],</span>
 <span class="tok-prop">  tools</span><span class="tok-punc">: [</span><span class="tok-str">'Git'</span><span class="tok-punc">, </span><span class="tok-str">'GitHub'</span><span class="tok-punc">, </span><span class="tok-str">'Postman'</span><span class="tok-punc">, </span><span class="tok-str">'VS Code'</span><span class="tok-punc">],</span>
 <span class="tok-prop">  core</span><span class="tok-punc">: [</span><span class="tok-str">'Computer Networks'</span><span class="tok-punc">, </span><span class="tok-str">'DBMS'</span><span class="tok-punc">]</span>
 <span class="tok-punc">};</span></code><span id="editor-caret" class="editor-caret done" aria-hidden="true"></span></pre>
+            </div>
           </div>
         </div>
       </div>
@@ -181,6 +195,17 @@
 
         <div class="project-list">
           <article class="project-row reveal">
+            <div class="project-copy">
+              <span class="project-meta">Team of 4</span>
+              <h3>Service Bridge</h3>
+              <p>A prototype connecting customers who need home services with nearby professionals. I contributed to the frontend, backend APIs, database, login, testing and deployment.</p>
+              <p class="stack-line">React &middot; Node.js &middot; Express.js &middot; MongoDB &middot; Socket.IO &middot; JWT</p>
+              <div class="project-links">
+                <a class="text-link accent" href="projects.html#service-bridge">Project details</a>
+                <a class="text-link" href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+
             <div class="project-wireframe">
               <span class="wire-caption">Illustrative wireframe</span>
               <div class="wire-frame" aria-hidden="true">
@@ -225,20 +250,20 @@
                 </div>
               </div>
             </div>
-
-            <div class="project-copy">
-              <span class="project-meta">Team of 4</span>
-              <h3>Service Bridge</h3>
-              <p>A prototype connecting customers who need home services with nearby professionals. I contributed to the frontend, backend APIs, database, login, testing and deployment.</p>
-              <p class="stack-line">React &middot; Node.js &middot; Express.js &middot; MongoDB &middot; Socket.IO &middot; JWT</p>
-              <div class="project-links">
-                <a class="text-link" href="projects.html#service-bridge">Project details</a>
-                <a class="text-link" href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-            </div>
           </article>
 
-          <article class="project-row reverse reveal">
+          <article class="project-row reveal">
+            <div class="project-copy">
+              <span class="project-meta">Full-stack project</span>
+              <h3>HostelHub</h3>
+              <p>A hostel management system covering daily hostel operations. Developed the room allocation, student records, fee and complaint modules.</p>
+              <p class="stack-line">React &middot; Node.js &middot; Express.js &middot; MySQL &middot; Tailwind CSS &middot; JWT</p>
+              <div class="project-links">
+                <a class="text-link accent" href="projects.html#hostelhub">Project details</a>
+                <a class="text-link" href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+
             <div class="project-wireframe">
               <span class="wire-caption">Illustrative wireframe</span>
               <div class="wire-frame" aria-hidden="true">
@@ -279,17 +304,6 @@
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div class="project-copy">
-              <span class="project-meta">Full-stack project</span>
-              <h3>HostelHub</h3>
-              <p>A hostel management system covering daily hostel operations. Developed the room allocation, student records, fee and complaint modules.</p>
-              <p class="stack-line">React &middot; Node.js &middot; Express.js &middot; MySQL &middot; Tailwind CSS &middot; JWT</p>
-              <div class="project-links">
-                <a class="text-link" href="projects.html#hostelhub">Project details</a>
-                <a class="text-link" href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
           </article>
