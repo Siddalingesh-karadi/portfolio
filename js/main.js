@@ -118,17 +118,16 @@
   var editorTimer = null;
 
   var codeTokens = [
-    { c: 'tok-com', t: '// portfolio profile — real facts only\n' },
     { c: 'tok-kw', t: 'const ' },
-    { c: '', t: 'developer ' },
+    { c: '', t: 'profile ' },
     { c: 'tok-punc', t: '= {\n' },
     { c: 'tok-prop', t: '  name' },
     { c: 'tok-punc', t: ': ' },
     { c: 'tok-str', t: "'Siddalingesh Karadi'" },
     { c: 'tok-punc', t: ',\n' },
-    { c: 'tok-prop', t: '  degree' },
+    { c: 'tok-prop', t: '  education' },
     { c: 'tok-punc', t: ': ' },
-    { c: 'tok-str', t: "'B.E. CSE (CGPA 8.4/10)'" },
+    { c: 'tok-str', t: "'B.E. CSE, 2024–2028'" },
     { c: 'tok-punc', t: ',\n' },
     { c: 'tok-prop', t: '  languages' },
     { c: 'tok-punc', t: ': [' },
@@ -177,11 +176,8 @@
     { c: 'tok-str', t: "'Computer Networks'" },
     { c: 'tok-punc', t: ', ' },
     { c: 'tok-str', t: "'DBMS'" },
-    { c: 'tok-punc', t: '],\n' },
-    { c: 'tok-prop', t: '  seeking' },
-    { c: 'tok-punc', t: ': ' },
-    { c: 'tok-str', t: "'Software / Web Internships'" },
-    { c: 'tok-punc', t: '\n};' }
+    { c: 'tok-punc', t: ']\n' },
+    { c: 'tok-punc', t: '};' }
   ];
 
   function renderFullCode() {
