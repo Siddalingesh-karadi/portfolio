@@ -1,33 +1,44 @@
 (function () {
   var root = document.documentElement;
-  var savedTheme;
+  var savedTheme = null;
 
   try {
     savedTheme = localStorage.getItem('theme');
   } catch (e) {
-    // Ignore storage access errors (e.g. restricted browsing mode).
+    // Storage may be blocked in restricted browsing modes.
   }
 
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+  // Dark-first default unless the user explicitly chose light mode.
+  var initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+  root.setAttribute('data-theme', initialTheme);
 
-  function updateButton() {
+  function syncThemeButton() {
     var btn = document.getElementById('theme');
     if (!btn) return;
-    var isDark = root.dataset.theme === 'dark';
+    var isDark = root.getAttribute('data-theme') === 'dark';
     btn.setAttribute('aria-pressed', String(isDark));
     btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    var label = btn.querySelector('.theme-label');
+    if (label) {
+      label.textContent = isDark ? 'Light' : 'Dark';
+    }
   }
 
-  document.addEventListener('DOMContentLoaded', updateButton);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncThemeButton);
+  } else {
+    syncThemeButton();
+  }
 
   document.addEventListener('click', function (e) {
-    if (!e.target || e.target.id !== 'theme') return;
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    updateButton();
+    var btn = e.target && e.target.closest ? e.target.closest('#theme') : null;
+    if (!btn) return;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    syncThemeButton();
 
     try {
-      localStorage.setItem('theme', root.dataset.theme);
+      localStorage.setItem('theme', next);
     } catch (err) {
       // Ignore storage write errors.
     }

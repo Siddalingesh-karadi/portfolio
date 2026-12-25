@@ -1,107 +1,437 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Siddalingesh Karadi</title>
-  <meta name="description" content="Portfolio of Siddalingesh Karadi, Computer Science student and web developer.">
+  <title>Siddalingesh Karadi | Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Siddalingesh Karadi, Computer Science student building full-stack web applications.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Siddalingesh Karadi</a>
-    <button id="menu" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">Menu</button>
-    <nav id="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="biodata.html">Bio-data</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <button id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Siddalingesh</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="theme" class="icon-btn" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button id="menu" class="icon-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>I build full-stack web applications.</h1>
-        <p>I am Siddalingesh Karadi, a fifth-semester Computer Science student looking for software and web development internships.</p>
-        <p class="actions">
-          <a class="btn solid" href="resume.html">Explore My Resume</a>
-          <a class="btn" href="projects.html">View My Projects</a>
-          <a class="btn" href="assets/documents/Siddalingesh_Karadi_Resume.pdf" download>Download Resume</a>
-          <a class="btn" href="contact.html">Contact Me</a>
-        </p>
-      </div>
-      <div class="photo" role="img" aria-label="Profile photo placeholder">SK</div>
-    </div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero-wrap" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-    <section class="row reveal">
-      <h2>Skills</h2>
-      <div>
-        <dl>
-          <dt>Languages</dt>
-          <dd>Java, C, Python, JavaScript, SQL</dd>
-          <dt>Web</dt>
-          <dd>HTML, CSS, React.js, Node.js, Express.js, Tailwind CSS</dd>
-          <dt>Databases</dt>
-          <dd>MongoDB, MySQL</dd>
-        </dl>
+      <div class="container hero">
+        <div>
+          <p class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to software &amp; web internships
+          </p>
+
+          <h1 id="hero-title">
+            I build <span class="accent-word">full-stack</span> web applications.
+          </h1>
+
+          <p class="hero-lead">
+            I am Siddalingesh Karadi, a fifth-semester Computer Science student looking for software and web development internships, with an interest in AI.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="projects.html">
+              View My Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn" href="resume.html">Explore Resume</a>
+            <a class="btn btn-ghost" href="assets/documents/Siddalingesh_Karadi_Resume.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+              </svg>
+              Download PDF
+            </a>
+            <a class="btn btn-ghost" href="contact.html">Contact Me</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>B.E. CSE</strong> · 2024–2028</span>
+            <span><strong>CGPA</strong> 8.4/10</span>
+            <span><strong>Shivamogga</strong> · PESITM</span>
+          </div>
+        </div>
+
+        <div class="editor-card" role="region" aria-label="Interactive developer profile code editor">
+          <div class="editor-bar">
+            <div class="editor-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="editor-tab">developer.js</span>
+            <button id="replay-code" class="editor-replay" type="button">Replay</button>
+          </div>
+
+          <div class="editor-body">
+            <pre><code id="editor-code"><span class="tok-com">// portfolio profile — real facts only</span>
+<span class="tok-kw">const </span>developer <span class="tok-punc">= {</span>
+<span class="tok-prop">  name</span><span class="tok-punc">: </span><span class="tok-str">'Siddalingesh Karadi'</span><span class="tok-punc">,</span>
+<span class="tok-prop">  degree</span><span class="tok-punc">: </span><span class="tok-str">'B.E. CSE (CGPA 8.4/10)'</span><span class="tok-punc">,</span>
+<span class="tok-prop">  languages</span><span class="tok-punc">: [</span><span class="tok-str">'Java'</span><span class="tok-punc">, </span><span class="tok-str">'C'</span><span class="tok-punc">, </span><span class="tok-str">'Python'</span><span class="tok-punc">, </span><span class="tok-str">'JS'</span><span class="tok-punc">, </span><span class="tok-str">'SQL'</span><span class="tok-punc">],</span>
+<span class="tok-prop">  web</span><span class="tok-punc">: [</span><span class="tok-str">'HTML'</span><span class="tok-punc">, </span><span class="tok-str">'CSS'</span><span class="tok-punc">, </span><span class="tok-str">'React'</span><span class="tok-punc">, </span><span class="tok-str">'Node.js'</span><span class="tok-punc">,
+         </span><span class="tok-str">'Express.js'</span><span class="tok-punc">, </span><span class="tok-str">'Tailwind CSS'</span><span class="tok-punc">],</span>
+<span class="tok-prop">  databases</span><span class="tok-punc">: [</span><span class="tok-str">'MongoDB'</span><span class="tok-punc">, </span><span class="tok-str">'MySQL'</span><span class="tok-punc">],</span>
+<span class="tok-prop">  tools</span><span class="tok-punc">: [</span><span class="tok-str">'Git'</span><span class="tok-punc">, </span><span class="tok-str">'GitHub'</span><span class="tok-punc">, </span><span class="tok-str">'Postman'</span><span class="tok-punc">, </span><span class="tok-str">'VS Code'</span><span class="tok-punc">],</span>
+<span class="tok-prop">  core</span><span class="tok-punc">: [</span><span class="tok-str">'Computer Networks'</span><span class="tok-punc">, </span><span class="tok-str">'DBMS'</span><span class="tok-punc">],</span>
+<span class="tok-prop">  seeking</span><span class="tok-punc">: </span><span class="tok-str">'Software / Web Internships'</span>
+<span class="tok-punc">};</span></code><span id="editor-caret" class="editor-caret done" aria-hidden="true"></span></pre>
+          </div>
+
+          <div class="editor-foot">
+            <span>UTF-8 · JavaScript</span>
+            <span>Ready</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="row reveal">
-      <h2>Projects</h2>
-      <div>
-        <div class="grid">
-          <article class="card reveal">
-            <h3>Service Bridge</h3>
-            <p>A prototype connecting customers who need home services with nearby professionals.</p>
-            <p class="muted">React, Node.js, Express.js, MongoDB, Socket.IO, JWT</p>
-            <p>
-              <a href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-            </p>
+    <!-- Skills Bento Grid -->
+    <section class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2 id="skills-title">Technical toolkit</h2>
+          </div>
+          <p>Languages, frameworks, databases, tools, and coursework used across my academic and web projects.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card span-7 reveal">
+            <div>
+              <div class="bento-top">
+                <h3>Languages</h3>
+                <span class="bento-tag">Core</span>
+              </div>
+              <p class="bento-desc">Programming and query languages for backend logic, coursework, and web apps.</p>
+            </div>
+            <ul class="chips">
+              <li class="chip chip-accent">Java</li>
+              <li class="chip">C</li>
+              <li class="chip">Python</li>
+              <li class="chip chip-accent">JavaScript</li>
+              <li class="chip">SQL</li>
+            </ul>
           </article>
-          <article class="card reveal">
-            <h3>HostelHub</h3>
-            <p>A hostel management system covering daily hostel operations.</p>
-            <p class="muted">React, Node.js, Express.js, MySQL, Tailwind CSS, JWT</p>
-            <p>
-              <a href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-            </p>
+
+          <article class="bento-card span-5 reveal">
+            <div>
+              <div class="bento-top">
+                <h3>Databases</h3>
+                <span class="bento-tag">Storage</span>
+              </div>
+              <p class="bento-desc">Document and relational data stores powering my full-stack projects.</p>
+            </div>
+            <ul class="chips">
+              <li class="chip chip-accent">MongoDB</li>
+              <li class="chip chip-accent">MySQL</li>
+            </ul>
+          </article>
+
+          <article class="bento-card span-8 reveal">
+            <div>
+              <div class="bento-top">
+                <h3>Web Technologies</h3>
+                <span class="bento-tag">Full-Stack</span>
+              </div>
+              <p class="bento-desc">Building responsive interfaces, REST APIs, and full-stack workflows.</p>
+            </div>
+            <ul class="chips">
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip chip-accent">React.js</li>
+              <li class="chip chip-accent">Node.js</li>
+              <li class="chip">Express.js</li>
+              <li class="chip">Tailwind CSS</li>
+            </ul>
+          </article>
+
+          <article class="bento-card span-4 reveal">
+            <div>
+              <div class="bento-top">
+                <h3>Tools</h3>
+                <span class="bento-tag">Workflow</span>
+              </div>
+              <p class="bento-desc">Version control, API testing, and everyday editing.</p>
+            </div>
+            <ul class="chips">
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+              <li class="chip">Postman</li>
+              <li class="chip">VS Code</li>
+            </ul>
+          </article>
+
+          <article class="bento-card span-12 wide-row reveal">
+            <div>
+              <div class="bento-top">
+                <h3>Core Subjects</h3>
+                <span class="bento-tag">Foundations</span>
+              </div>
+              <p class="bento-desc">Academic computer science foundations backing my project work.</p>
+            </div>
+            <ul class="chips">
+              <li class="chip">Computer Networks</li>
+              <li class="chip">DBMS</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="row reveal">
-      <h2>Education</h2>
-      <div>
-        <h3>B.E. in Computer Science and Engineering</h3>
-        <p>
-          PES Institute of Technology and Management, Shivamogga<br>
-          2024 to June 2028 (expected). CGPA 8.4/10.
-        </p>
+    <!-- Featured Projects -->
+    <section class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2 id="projects-title">Featured projects</h2>
+          </div>
+          <a class="btn btn-sm" href="projects.html">
+            All case studies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="case-list">
+          <!-- Service Bridge -->
+          <article class="case-card reveal">
+            <div class="case-visual">
+              <span class="preview-caption">Illustrative UI preview</span>
+              <div class="ui-frame" aria-hidden="true">
+                <div class="ui-topbar">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span>Service Bridge</span>
+                  <span class="ui-pill ui-pill-warm">Requests</span>
+                </div>
+                <div class="sb-preview">
+                  <div class="sb-job">
+                    <div class="sb-row">
+                      <span class="sb-label">Customer Job Request</span>
+                      <span class="ui-pill">Nearby</span>
+                    </div>
+                    <span class="ui-bar long"></span>
+                    <span class="ui-bar mid"></span>
+                  </div>
+                  <div class="sb-quotes">
+                    <div class="sb-quote highlight">
+                      <span class="sb-label">Quote A</span>
+                      <span class="ui-bar long accent"></span>
+                      <span class="ui-bar short"></span>
+                    </div>
+                    <div class="sb-quote">
+                      <span class="sb-label">Quote B</span>
+                      <span class="ui-bar mid"></span>
+                      <span class="ui-bar short warm"></span>
+                    </div>
+                  </div>
+                  <div class="sb-admin">
+                    <span>Admin: Applications</span>
+                    <span>Categories</span>
+                    <span>Payments</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <span class="case-index">01 · Team of 4</span>
+              <h3>Service Bridge</h3>
+              <p>A prototype connecting customers who need home services with nearby professionals. I contributed to the frontend, backend APIs, database, login, testing and deployment.</p>
+              <ul class="chips">
+                <li class="chip">React</li>
+                <li class="chip">Node.js</li>
+                <li class="chip">Express.js</li>
+                <li class="chip">MongoDB</li>
+                <li class="chip">Socket.IO</li>
+                <li class="chip">JWT</li>
+              </ul>
+              <div class="case-links">
+                <a class="btn btn-primary btn-sm" href="projects.html#service-bridge">Read case study</a>
+                <a class="btn btn-sm" href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">
+                  GitHub Repo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- HostelHub -->
+          <article class="case-card reverse reveal">
+            <div class="case-visual">
+              <span class="preview-caption">Illustrative UI preview</span>
+              <div class="ui-frame" aria-hidden="true">
+                <div class="ui-topbar">
+                  <span class="ui-dots"><i></i><i></i><i></i></span>
+                  <span>HostelHub</span>
+                  <span class="ui-pill">Operations</span>
+                </div>
+                <div class="hh-preview">
+                  <div class="hh-sidebar">
+                    <span class="hh-nav-item active">Rooms</span>
+                    <span class="hh-nav-item">Students</span>
+                    <span class="hh-nav-item">Fees</span>
+                    <span class="hh-nav-item">Complaints</span>
+                    <span class="hh-nav-item">Gate Logs</span>
+                  </div>
+                  <div class="hh-main">
+                    <div class="hh-slots">
+                      <span class="hh-slot occupied"></span>
+                      <span class="hh-slot occupied"></span>
+                      <span class="hh-slot"></span>
+                      <span class="hh-slot pending"></span>
+                      <span class="hh-slot occupied"></span>
+                      <span class="hh-slot"></span>
+                      <span class="hh-slot occupied"></span>
+                      <span class="hh-slot occupied"></span>
+                    </div>
+                    <div class="hh-panels">
+                      <div class="hh-mini">
+                        <span class="hh-mini-label">Fee Tracking</span>
+                        <span class="ui-bar long accent"></span>
+                        <span class="ui-bar mid"></span>
+                      </div>
+                      <div class="hh-mini">
+                        <span class="hh-mini-label">Complaints</span>
+                        <span class="ui-bar mid warm"></span>
+                        <span class="ui-bar short"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <span class="case-index">02 · Full-Stack System</span>
+              <h3>HostelHub</h3>
+              <p>A hostel management system covering daily hostel operations. Developed the room allocation, student records, fee and complaint modules.</p>
+              <ul class="chips">
+                <li class="chip">React</li>
+                <li class="chip">Node.js</li>
+                <li class="chip">Express.js</li>
+                <li class="chip">MySQL</li>
+                <li class="chip">Tailwind CSS</li>
+                <li class="chip">JWT</li>
+              </ul>
+              <div class="case-links">
+                <a class="btn btn-primary btn-sm" href="projects.html#hostelhub">Read case study</a>
+                <a class="btn btn-sm" href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">
+                  GitHub Repo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Timeline -->
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Background</p>
+            <h2 id="timeline-title">Education &amp; certifications</h2>
+          </div>
+          <p>Current undergraduate program and NPTEL certifications completed alongside coursework.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2024 – June 2028 (expected)</div>
+            <h3>B.E. in Computer Science and Engineering</h3>
+            <p>PES Institute of Technology and Management, Shivamogga · CGPA 8.4/10</p>
+          </article>
+
+          <article class="timeline-item cert reveal">
+            <div class="timeline-date">Certification · NPTEL</div>
+            <h3>Programming in Java</h3>
+            <p>Completed certification covering Java programming fundamentals through NPTEL.</p>
+          </article>
+
+          <article class="timeline-item cert reveal">
+            <div class="timeline-date">Certification · NPTEL</div>
+            <h3>Database Management System</h3>
+            <p>Completed certification in relational databases and DBMS concepts through NPTEL.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
-    <p>
-      <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-      <a href="mailto:siddalingeshkaradi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-    </p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
+      <div class="footer-links">
+        <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:siddalingeshkaradi@gmail.com">Email</a>
+      </div>
+    </div>
   </footer>
 
-  <button id="top" type="button" aria-label="Back to top">&uarr;</button>
+  <button id="top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/main.js"></script>
 </body>

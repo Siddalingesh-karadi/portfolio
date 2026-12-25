@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <base href="/resume-website/">
@@ -9,40 +9,86 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Siddalingesh Karadi</a>
-    <button id="menu" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">Menu</button>
-    <nav id="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="biodata.html">Bio-data</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <button id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Siddalingesh</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="theme" class="icon-btn" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button id="menu" class="icon-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <h1>Page not found</h1>
-    <p>The address may be wrong. <a href="index.html">Go to the home page</a>.</p>
+  <main id="main">
+    <section class="hero-wrap error-stage">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="error-code" aria-hidden="true">404</div>
+        <h1>Page not found</h1>
+        <p>The address may be wrong or the page may have moved. Head back to the portfolio below.</p>
+        <div class="actions" style="justify-content: center;">
+          <a class="btn btn-primary" href="index.html">Go to home page</a>
+          <a class="btn" href="projects.html">View projects</a>
+          <a class="btn btn-ghost" href="contact.html">Contact</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
-    <p>
-      <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-      <a href="mailto:siddalingeshkaradi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-    </p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
+      <div class="footer-links">
+        <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:siddalingeshkaradi@gmail.com">Email</a>
+      </div>
+    </div>
   </footer>
 
-  <button id="top" type="button" aria-label="Back to top">&uarr;</button>
+  <button id="top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/main.js"></script>
 </body>

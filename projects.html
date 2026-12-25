@@ -1,92 +1,264 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Siddalingesh Karadi</title>
-  <meta name="description" content="Service Bridge and HostelHub projects by Siddalingesh Karadi.">
+  <meta name="description" content="Case studies for Service Bridge and HostelHub by Siddalingesh Karadi.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Siddalingesh Karadi</a>
-    <button id="menu" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">Menu</button>
-    <nav id="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="biodata.html">Bio-data</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <button id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Siddalingesh</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="theme" class="icon-btn" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button id="menu" class="icon-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <h1>Projects</h1>
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow">Case Studies</p>
+        <h1>Projects</h1>
+        <p>Full-stack applications with the problem each solves, key features, stack, and my specific contributions. Interface previews below are illustrative CSS diagrams, not screenshots.</p>
+      </div>
+    </section>
 
-    <div class="grid">
-      <article class="card reveal">
-        <h2>Service Bridge</h2>
-        <p>A prototype connecting customers who need home services with nearby professionals.</p>
-        <p class="muted">React, Node.js, Express.js, MongoDB, Socket.IO, JWT</p>
-        <details>
-          <summary>Project details</summary>
-          <h3>Problem</h3>
-          <p>Finding a suitable local professional and comparing prices is difficult.</p>
-          <h3>Key features</h3>
-          <ul>
-            <li>Customers describe jobs and compare quotations</li>
-            <li>Professionals find nearby requests and quote</li>
-            <li>Admins manage applications, categories and payments</li>
-          </ul>
-          <h3>My contribution</h3>
-          <p>Team of 4. I contributed to the frontend, backend APIs, database, login, testing and deployment.</p>
-        </details>
-        <p>
-          <a href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-        </p>
-      </article>
+    <section class="section" style="padding-top: 12px;">
+      <div class="container case-list">
+        <!-- Service Bridge -->
+        <article id="service-bridge" class="case-card reveal">
+          <div class="case-visual">
+            <span class="preview-caption">Illustrative UI preview</span>
+            <div class="ui-frame" aria-hidden="true">
+              <div class="ui-topbar">
+                <span class="ui-dots"><i></i><i></i><i></i></span>
+                <span>Service Bridge</span>
+                <span class="ui-pill ui-pill-warm">Requests</span>
+              </div>
+              <div class="sb-preview">
+                <div class="sb-job">
+                  <div class="sb-row">
+                    <span class="sb-label">Customer Job Request</span>
+                    <span class="ui-pill">Nearby</span>
+                  </div>
+                  <span class="ui-bar long"></span>
+                  <span class="ui-bar mid"></span>
+                </div>
+                <div class="sb-quotes">
+                  <div class="sb-quote highlight">
+                    <span class="sb-label">Quote A</span>
+                    <span class="ui-bar long accent"></span>
+                    <span class="ui-bar short"></span>
+                  </div>
+                  <div class="sb-quote">
+                    <span class="sb-label">Quote B</span>
+                    <span class="ui-bar mid"></span>
+                    <span class="ui-bar short warm"></span>
+                  </div>
+                </div>
+                <div class="sb-admin">
+                  <span>Admin: Applications</span>
+                  <span>Categories</span>
+                  <span>Payments</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <article class="card reveal">
-        <h2>HostelHub</h2>
-        <p>A hostel management system covering daily hostel operations.</p>
-        <p class="muted">React, Node.js, Express.js, MySQL, Tailwind CSS, JWT</p>
-        <details>
-          <summary>Project details</summary>
-          <h3>Problem</h3>
-          <p>Room, fee and complaint records are hard to manage by hand.</p>
-          <h3>Key features</h3>
-          <ul>
-            <li>Room allocation and student records</li>
-            <li>Fee tracking and complaints</li>
-            <li>Security gate logs</li>
-          </ul>
-          <h3>My contribution</h3>
-          <p>Developed the room allocation, student records, fee and complaint modules.</p>
-        </details>
-        <p>
-          <a href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-        </p>
-      </article>
-    </div>
+          <div class="case-body">
+            <span class="case-index">Case Study 01 · Team of 4</span>
+            <h2>Service Bridge</h2>
+            <p>A prototype connecting customers who need home services with nearby professionals.</p>
+
+            <ul class="chips">
+              <li class="chip">React</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Express.js</li>
+              <li class="chip">MongoDB</li>
+              <li class="chip">Socket.IO</li>
+              <li class="chip">JWT</li>
+            </ul>
+
+            <div class="case-meta-grid">
+              <div class="case-block">
+                <h3>Problem</h3>
+                <p>Finding a suitable local professional and comparing prices is difficult.</p>
+              </div>
+              <div class="case-block">
+                <h3>Key features</h3>
+                <ul>
+                  <li>Customers describe jobs and compare quotations</li>
+                  <li>Professionals find nearby requests and quote</li>
+                  <li>Admins manage applications, categories and payments</li>
+                </ul>
+              </div>
+              <div class="case-block">
+                <h3>My contribution</h3>
+                <p>Team of 4. I contributed to the frontend, backend APIs, database, login, testing and deployment.</p>
+              </div>
+            </div>
+
+            <div class="case-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/Siddalingesh-karadi/Service-Bridge" target="_blank" rel="noopener noreferrer">
+                View code on GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- HostelHub -->
+        <article id="hostelhub" class="case-card reverse reveal">
+          <div class="case-visual">
+            <span class="preview-caption">Illustrative UI preview</span>
+            <div class="ui-frame" aria-hidden="true">
+              <div class="ui-topbar">
+                <span class="ui-dots"><i></i><i></i><i></i></span>
+                <span>HostelHub</span>
+                <span class="ui-pill">Operations</span>
+              </div>
+              <div class="hh-preview">
+                <div class="hh-sidebar">
+                  <span class="hh-nav-item active">Rooms</span>
+                  <span class="hh-nav-item">Students</span>
+                  <span class="hh-nav-item">Fees</span>
+                  <span class="hh-nav-item">Complaints</span>
+                  <span class="hh-nav-item">Gate Logs</span>
+                </div>
+                <div class="hh-main">
+                  <div class="hh-slots">
+                    <span class="hh-slot occupied"></span>
+                    <span class="hh-slot occupied"></span>
+                    <span class="hh-slot"></span>
+                    <span class="hh-slot pending"></span>
+                    <span class="hh-slot occupied"></span>
+                    <span class="hh-slot"></span>
+                    <span class="hh-slot occupied"></span>
+                    <span class="hh-slot occupied"></span>
+                  </div>
+                  <div class="hh-panels">
+                    <div class="hh-mini">
+                      <span class="hh-mini-label">Fee Tracking</span>
+                      <span class="ui-bar long accent"></span>
+                      <span class="ui-bar mid"></span>
+                    </div>
+                    <div class="hh-mini">
+                      <span class="hh-mini-label">Complaints</span>
+                      <span class="ui-bar mid warm"></span>
+                      <span class="ui-bar short"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <span class="case-index">Case Study 02 · Full-Stack System</span>
+            <h2>HostelHub</h2>
+            <p>A hostel management system covering daily hostel operations.</p>
+
+            <ul class="chips">
+              <li class="chip">React</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Express.js</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">Tailwind CSS</li>
+              <li class="chip">JWT</li>
+            </ul>
+
+            <div class="case-meta-grid">
+              <div class="case-block">
+                <h3>Problem</h3>
+                <p>Room, fee and complaint records are hard to manage by hand.</p>
+              </div>
+              <div class="case-block">
+                <h3>Key features</h3>
+                <ul>
+                  <li>Room allocation and student records</li>
+                  <li>Fee tracking and complaints</li>
+                  <li>Security gate logs</li>
+                </ul>
+              </div>
+              <div class="case-block">
+                <h3>My contribution</h3>
+                <p>Developed the room allocation, student records, fee and complaint modules.</p>
+              </div>
+            </div>
+
+            <div class="case-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/Siddalingesh-karadi/hostel_project" target="_blank" rel="noopener noreferrer">
+                View code on GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
-    <p>
-      <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-      <a href="mailto:siddalingeshkaradi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-    </p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="year">2026</span> Siddalingesh Karadi</p>
+      <div class="footer-links">
+        <a href="https://github.com/Siddalingesh-karadi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/siddalingesh-karadi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:siddalingeshkaradi@gmail.com">Email</a>
+      </div>
+    </div>
   </footer>
 
-  <button id="top" type="button" aria-label="Back to top">&uarr;</button>
+  <button id="top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/main.js"></script>
 </body>
