@@ -318,7 +318,7 @@
     });
   });
 
-  // 6. jQuery-powered enhancements (year, back-to-top, scroll reveals, contact form)
+  // 6. jQuery-powered enhancements (year, back-to-top, scroll reveals)
   if (window.jQuery) {
     jQuery(function ($) {
       $('#year').text(new Date().getFullYear());
@@ -362,93 +362,6 @@
         setTimeout(function () {
           $('.reveal.is-pending').removeClass('is-pending');
         }, 2000);
-      }
-
-      var $contactForm = $('#contact');
-      var $status = $('#status');
-      var emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
-      function setFieldError($field, message) {
-        var errId = $field.attr('aria-describedby');
-        var $err = errId ? $('#' + errId) : $();
-        if (message) {
-          $field.attr('aria-invalid', 'true');
-          $err.text(message).prop('hidden', false);
-        } else {
-          $field.removeAttr('aria-invalid');
-          $err.text('').prop('hidden', true);
-        }
-      }
-
-      function validateField(el) {
-        var $field = $(el);
-        var value = $.trim(el.value);
-        if (el.name === 'name') {
-          return value ? '' : 'Enter your name.';
-        }
-        if (el.name === 'email') {
-          if (!value) return 'Enter your email address.';
-          return emailPattern.test(value) ? '' : 'Enter a valid email address.';
-        }
-        if (el.name === 'message') {
-          return value ? '' : 'Enter a message.';
-        }
-        return value ? '' : 'This field is required.';
-      }
-
-      if ($contactForm.length) {
-        $contactForm.find('input, textarea').on('input', function () {
-          if ($(this).attr('aria-invalid') === 'true') {
-            setFieldError($(this), validateField(this));
-          }
-          $status.removeAttr('data-state').empty();
-        });
-
-        $contactForm.on('submit', function (e) {
-          e.preventDefault();
-          var form = this;
-          var firstInvalid = null;
-
-          $(form)
-            .find('input, textarea')
-            .each(function () {
-              var msg = validateField(this);
-              setFieldError($(this), msg);
-              if (msg && !firstInvalid) {
-                firstInvalid = this;
-              }
-            });
-
-          if (firstInvalid) {
-            $status.removeAttr('data-state').empty();
-            firstInvalid.focus();
-            return;
-          }
-
-          var name = $.trim(form.elements['name'].value);
-          var email = $.trim(form.elements['email'].value);
-          var message = $.trim(form.elements['message'].value);
-          var mailtoUrl =
-            'mailto:siddalingeshkaradi@gmail.com' +
-            '?subject=' +
-            encodeURIComponent('Message from ' + name) +
-            '&body=' +
-            encodeURIComponent(message + '\n\nReply to: ' + email);
-
-          var link = document.createElement('a');
-          link.href = mailtoUrl;
-          link.textContent = 'open the email draft again';
-
-          $status.attr('data-state', 'ok').empty();
-          $status.append(
-            document.createTextNode('Draft prepared for your email app. If it did not open, ')
-          );
-          $status.append(link);
-          $status.append(document.createTextNode('.'));
-
-          // To send directly from the page, replace this mailto step with a $.ajax POST to a Formspree endpoint.
-          window.location.href = mailtoUrl;
-        });
       }
     });
   }

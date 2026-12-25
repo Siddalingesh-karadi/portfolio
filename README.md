@@ -10,13 +10,13 @@ Portfolio/
 ├── resume.html         # Full resume with PDF download link
 ├── biodata.html        # Printable formal bio-data page
 ├── projects.html       # Project details with expandable summaries
-├── contact.html        # Contact info and email-draft form
+├── contact.html        # Direct contact details and links
 ├── 404.html            # Custom GitHub Pages 404 page
 ├── css/
 │   └── style.css       # Styles, light/dark theme tokens, responsive & print rules
 ├── js/
 │   ├── theme.js        # Early-loaded light/dark theme toggle (persisted in localStorage)
-│   └── main.js         # Mobile menu, footer year, back-to-top, scroll reveal, form validation
+│   └── main.js         # Mobile menu, active nav indicator, grid highlight, code typing, scroll reveal
 ├── assets/
 │   ├── documents/
 │   │   └── Siddalingesh_Karadi_Resume.pdf
@@ -50,7 +50,3 @@ If you rename the repository, change `<base href>` in `404.html`.
 
 - **Bio-data placeholders:** Edit the bracketed text (`[Date of birth]`, `[Nationality]`, `[Address]`, `[Languages]`) in `biodata.html` — typing in the browser is not saved.
 - **Photo:** Replace the `.photo` div in `index.html` with an `<img>` element.
-
-## Contact form
-
-The form validates inputs and opens an email draft (`mailto:`). To send directly from the page, create a form at formspree.io and replace the `mailto:` step in `js/main.js` with a `$.ajax` POST to your form URL.
