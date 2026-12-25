@@ -48,7 +48,7 @@ If you rename the repository, change `<base href>` in `404.html`.
 
 ## Edit
 
-- **Bio-data placeholders:** Edit the bracketed text (`[Date of birth]`, `[Nationality]`, `[Address]`, `[Languages]`, `[Date]`, `[Place]`) in `biodata.html` — typing in the browser is not saved.
+- **Bio-data placeholders:** Edit the bracketed text (`[Date of birth]`, `[Nationality]`, `[Address]`, `[Languages]`) in `biodata.html` — typing in the browser is not saved.
 - **Photo:** Replace the `.photo` div in `index.html` with an `<img>` element.
 
 ## Contact form
